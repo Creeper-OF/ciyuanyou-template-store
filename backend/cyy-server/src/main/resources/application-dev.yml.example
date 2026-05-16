@@ -1,0 +1,22 @@
+app:
+  server:
+    port: 3000
+  db:
+    host: 127.0.0.1
+    port: 3306
+    database: ciyuanyou_dev
+    username: root
+    password: '你的密码'
+
+spring:
+  sql:
+    init:
+      mode: always
+
+logging:
+  level:
+    com.ciyuanyou: debug
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl

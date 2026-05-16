@@ -1,0 +1,8 @@
+### IDE ###
+.idea/
+
+### Claude ###
+.claude/
+
+### Frontend (独立仓库，不纳入后端提交) ###
+ciyuanyou-template-store/

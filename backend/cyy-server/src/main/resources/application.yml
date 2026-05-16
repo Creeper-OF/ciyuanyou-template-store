@@ -1,0 +1,23 @@
+spring:
+  profiles:
+    active: dev
+  application:
+    name: cyy-server
+  sql:
+    init:
+      encoding: UTF-8
+  datasource:
+    url: jdbc:mysql://${app.db.host}:${app.db.port}/${app.db.database}?serverTimezone=Asia/Shanghai&characterEncoding=UTF-8
+    username: ${app.db.username}
+    password: ${app.db.password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+server:
+  port: ${app.server.port}
+
+mybatis-plus:
+  global-config:
+    db-config:
+      table-underline: true
+  configuration:
+    map-underscore-to-camel-case: true

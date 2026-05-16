@@ -1,0 +1,13 @@
+app:
+  server:
+    port: 8080
+  db:
+    host: ${PROD_DB_HOST}
+    port: 3306
+    database: ciyuanyou
+    username: ${PROD_DB_USER}
+    password: ${PROD_DB_PASS}
+
+logging:
+  level:
+    com.ciyuanyou: warn
