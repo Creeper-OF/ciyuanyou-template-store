@@ -1,7 +1,21 @@
 <script setup lang="ts">
-import { pricingPlans } from "../data/homeMock";
+import { onMounted, ref } from "vue";
+import { fetchPricingPlans } from "../api/home";
+import { pricingPlans as mockPricingPlans } from "../data/homeMock";
+import type { PricingPlan } from "../types/home";
 
 defineProps<{ page: "pricing" | "api" }>();
+
+const pricingPlans = ref<PricingPlan[]>(mockPricingPlans);
+
+onMounted(async () => {
+  try {
+    const items = await fetchPricingPlans();
+    pricingPlans.value = items.length > 0 ? items : mockPricingPlans;
+  } catch {
+    pricingPlans.value = mockPricingPlans;
+  }
+});
 </script>
 
 <template>

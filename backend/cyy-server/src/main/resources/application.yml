@@ -7,13 +7,13 @@ spring:
     init:
       encoding: UTF-8
   datasource:
-    url: jdbc:mysql://${app.db.host}:${app.db.port}/${app.db.database}?serverTimezone=Asia/Shanghai&characterEncoding=UTF-8
-    username: ${app.db.username}
-    password: ${app.db.password}
+    url: jdbc:mysql://${app.db.host:127.0.0.1}:${app.db.port:3306}/${app.db.database:ciyuanyou_dev}?serverTimezone=Asia/Shanghai&characterEncoding=UTF-8
+    username: ${app.db.username:root}
+    password: ${app.db.password:}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
 server:
-  port: ${app.server.port}
+  port: ${app.server.port:3000}
 
 mybatis-plus:
   global-config:

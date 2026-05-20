@@ -35,6 +35,17 @@ npm install
 npm run dev
 ```
 
+## 前后端联调
+
+后端项目在 `backend/` 目录，开发端口默认 `3000`。前端 Vite 已配置 `/api` 代理到 `http://localhost:3000`，本地联调时保持 `.env.example` 中的默认值即可。
+
+```bash
+cd backend
+./mvnw.cmd test
+```
+
+Windows 下启动后端可在 `backend` 目录运行 Maven Wrapper；数据库连接可参考 `backend/cyy-server/src/main/resources/application-dev.yml.example` 配置本地 `application-dev.yml`。
+
 ## 检查
 
 ```bash

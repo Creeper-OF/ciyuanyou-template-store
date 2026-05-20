@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import { RouterLink } from "vue-router";
-import { templates } from "../data/homeMock";
-import type { TemplateCategory } from "../types/home";
+import { fetchTemplates } from "../api/home";
+import { templates as mockTemplates } from "../data/homeMock";
+import type { TemplateCategory, TemplateItem } from "../types/home";
 
 const selectedCategory = ref<TemplateCategory>("all");
+const templates = ref<TemplateItem[]>(mockTemplates);
 
 const tabs: Array<{ label: string; value: TemplateCategory }> = [
   { label: "全部", value: "all" },
@@ -17,11 +19,23 @@ const tabs: Array<{ label: string; value: TemplateCategory }> = [
 
 const filteredTemplates = computed(() => {
   if (selectedCategory.value === "all") {
-    return templates;
+    return templates.value;
   }
 
-  return templates.filter((template) => template.category === selectedCategory.value);
+  return templates.value.filter((template) => template.category === selectedCategory.value);
 });
+
+async function loadTemplates() {
+  try {
+    const items = await fetchTemplates({ category: selectedCategory.value });
+    templates.value = items.length > 0 ? items : mockTemplates;
+  } catch {
+    templates.value = mockTemplates;
+  }
+}
+
+watch(selectedCategory, loadTemplates);
+onMounted(loadTemplates);
 </script>
 
 <template>

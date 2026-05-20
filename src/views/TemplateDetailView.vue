@@ -1,10 +1,30 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import { RouterLink, useRoute } from "vue-router";
+import { fetchTemplateBySlug } from "../api/home";
 import { findTemplateBySlug } from "../utils/templates";
+import type { TemplateItem } from "../types/home";
 
 const route = useRoute();
-const template = computed(() => findTemplateBySlug(route.params.slug));
+const slug = computed(() => (Array.isArray(route.params.slug) ? route.params.slug[0] : route.params.slug) ?? "");
+const template = ref<TemplateItem>(findTemplateBySlug(route.params.slug));
+
+async function loadTemplate() {
+  template.value = findTemplateBySlug(route.params.slug);
+
+  if (!slug.value) {
+    return;
+  }
+
+  try {
+    template.value = await fetchTemplateBySlug(slug.value);
+  } catch {
+    template.value = findTemplateBySlug(route.params.slug);
+  }
+}
+
+watch(slug, loadTemplate);
+onMounted(loadTemplate);
 </script>
 
 <template>

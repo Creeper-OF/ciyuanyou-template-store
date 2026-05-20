@@ -2,7 +2,8 @@
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { RouterLink } from "vue-router";
 import brandLogoUrl from "../../img/次元游大染坊.png";
-import { templates, siteStats } from "../data/homeMock";
+import { fetchTemplates } from "../api/home";
+import { templates as mockTemplates, siteStats } from "../data/homeMock";
 
 const activeIndex = ref(0);
 const isPaused = ref(false);
@@ -11,8 +12,9 @@ const textDirection = ref<"up" | "down">("up");
 const dragStartX = ref<number | null>(null);
 const dragDeltaX = ref(0);
 const suppressPanelClick = ref(false);
-const activeTemplate = computed(() => templates[activeIndex.value]);
-const showcaseTemplates = computed(() => templates.slice(0, 5));
+const templates = ref(mockTemplates);
+const activeTemplate = computed(() => templates.value[activeIndex.value] ?? mockTemplates[0]);
+const showcaseTemplates = computed(() => templates.value.slice(0, 5));
 let carouselTimer: number | undefined;
 
 const bubbleLinks = computed(() => [
@@ -125,6 +127,17 @@ function panelStyle(index: number, accent: string) {
 }
 
 onMounted(() => {
+  fetchTemplates()
+    .then((items) => {
+      if (items.length > 0) {
+        templates.value = items;
+        activeIndex.value = 0;
+      }
+    })
+    .catch(() => {
+      templates.value = mockTemplates;
+    });
+
   carouselTimer = window.setInterval(nextTemplate, 3600);
 });
 
